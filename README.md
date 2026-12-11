@@ -29,6 +29,7 @@ One self-contained file: HTML, CSS and vanilla JavaScript.
 
 - Title, description, canonical URL and `WebPage` structured data for https://praneeth-rdy.com/bw/.
 - `og.png` (1200×630) is the link preview for Open Graph and Twitter cards; `favicon.svg` follows the system theme.
+- Google Analytics 4 (`G-1MC9WT1QHQ`) counts page views, on praneeth-rdy.com only, so local copies aren't counted.
 - `sitemap.xml` lists the page; the domain's `robots.txt` (in praneeth-rdy.github.io) points to it.
 
 ## Theme and tokens
