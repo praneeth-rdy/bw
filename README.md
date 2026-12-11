@@ -25,6 +25,12 @@ One self-contained file: HTML, CSS and vanilla JavaScript.
   Motion (nine demos, click to replay), Icons (search, click to copy SVG), Interface (working UI kit).
 - **Details**: letter-by-letter chapter titles, floating chapter menu, magnetic buttons, difference-blend cursor.
 
+## SEO and sharing
+
+- Title, description, canonical URL and `WebPage` structured data for https://praneeth-rdy.com/bw/.
+- `og.png` (1200×630) is the link preview for Open Graph and Twitter cards; `favicon.svg` follows the system theme.
+- `sitemap.xml` lists the page; the domain's `robots.txt` (in praneeth-rdy.github.io) points to it.
+
 ## Theme and tokens
 
 The whole palette is two CSS variables, `--w` and `--k`. Flip and dark mode swap them.
