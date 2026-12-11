@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bw</title>
+<meta name="claude:search" content="The bw website: a brand built only in pure black and white, presented as its design book brought to life. A split cover with a drawn logo, a flip that inverts the page, a draggable black and white balance, a tone slider made of halftone, a live type tester, motion demos, a searchable icon set and a working interface kit. Elegant serif type, rounded shapes, rich motion.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* VOICE the brand book, alive: confident, warm, generous in motion, strict in color
+   IDEA a design book you can touch; each chapter leads with the thing itself
+   PICTURE the full-screen split cover (b on white, w on black) revealed by the logo drawing on black
+   COLOUR #000 and #FFF only; tone from texture; depth from solid offset
+   TYPE Instrument Serif display, Geist interface, Geist Mono only for code
+   LAYOUT difference-blend top bar, full-bleed chapters, a floating chapter pill at the bottom */
+:root{color-scheme:light dark;--w:light-dark(#FFFFFF,#000000);--k:light-dark(#000000,#FFFFFF);--serif:"Instrument Serif",Georgia,serif;--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;--spring:cubic-bezier(.34,1.56,.64,1);--glide:cubic-bezier(.22,1,.36,1);--morph:cubic-bezier(.65,0,.35,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.flip{--w:light-dark(#000000,#FFFFFF);--k:light-dark(#FFFFFF,#000000)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--w);color:var(--k);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h2{font:400 clamp(56px,9vw,132px)/.9 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+h3{font:600 19px/1.25 var(--sans);letter-spacing:-.01em}
+a{color:inherit}:focus-visible{outline:2px solid var(--k);outline-offset:3px}
+.in{max-width:1240px;margin:0 auto;padding:0 max(20px,4vw)}
+.ch{padding:clamp(88px,12vw,168px) 0 clamp(64px,8vw,120px)}
+.chh{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.chh p{font-size:18px;max-width:46ch}
+.no{font:400 22px/1 var(--serif);display:block;margin-bottom:14px}
+.inv{--w:light-dark(#000000,#FFFFFF);--k:light-dark(#FFFFFF,#000000);background:var(--w);color:var(--k)}
+:root.flip .inv{--w:light-dark(#FFFFFF,#000000);--k:light-dark(#000000,#FFFFFF)}
+.btn{font:600 15px var(--sans);min-height:48px;padding:12px 22px;border-radius:999px;border:1.5px solid var(--k);background:var(--k);color:var(--w);cursor:pointer;transition:background .25s ease-in-out,color .25s ease-in-out,transform .5s var(--spring)}
+.btn.o{background:transparent;color:var(--k)}.btn:hover{background:var(--w);color:var(--k)}.btn.o:hover{background:var(--k);color:var(--w)}
+@media (max-width:820px){.chh{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mk" viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="12" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 3h9a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12h-9z" fill="currentColor"/></symbol></defs></svg>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:40;mix-blend-mode:difference;color:#fff;pointer-events:none}
+.top .in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font:400 30px/1 var(--serif);text-decoration:none;pointer-events:auto}.brand svg{width:22px;height:22px}
+.flipb{pointer-events:auto;font:600 14px var(--sans);color:#fff;background:transparent;border:1.5px solid #fff;border-radius:999px;padding:9px 18px;min-height:40px;cursor:pointer;transition:background .25s,color .25s}
+.flipb:hover{background:#fff;color:#000}
+.cover{position:relative;height:100svh;min-height:600px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.half{position:relative;display:grid;place-items:center;overflow:hidden}
+.half.l{background:var(--w);color:var(--k)}.half.r{background:var(--k);color:var(--w)}
+.half.r>*{position:relative;z-index:6}
+.glyph{font:400 clamp(220px,40vw,640px)/.78 var(--serif);letter-spacing:-.03em;display:block;transform:translateY(-4%)}
+.half.r .glyph{font-style:italic}
+.cap{position:absolute;bottom:clamp(24px,4vw,44px);font-size:17px;max-width:32ch}
+.half.l .cap{left:max(20px,4vw);font:400 clamp(28px,3vw,40px)/1 var(--serif)}
+.half.r .cap{right:max(20px,4vw);text-align:right}
+.curtain{position:absolute;inset:0;background:var(--k);color:var(--w);display:grid;place-items:center;z-index:5;clip-path:inset(0 0 0 50%);animation:part 1s var(--morph) 1.05s both}
+@keyframes part{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 50%)}}
+.curtain svg{width:clamp(72px,9vw,112px);height:auto;animation:mkout .4s ease-in 1s both}
+.curtain .o{stroke-dasharray:1 2;animation:dr .8s var(--morph) .1s both}.curtain .f{transform-box:fill-box;transform-origin:100% 50%;animation:grow .5s var(--spring) .7s both}
+@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes grow{from{transform:scaleX(0)}}@keyframes mkout{to{opacity:0;transform:scale(.6)}}
+.glyph{animation:rise .9s var(--spring) both}.half.l .glyph{animation-delay:1.45s}.half.r .glyph{animation-delay:1.6s}
+.cap{animation:fade .6s ease-out 1.9s both}
+@keyframes rise{from{opacity:0;transform:translateY(14%)}to{opacity:1;transform:translateY(-4%)}}@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.curtain{clip-path:inset(0 0 0 50%)}.curtain svg{opacity:0}}
+@media (max-width:640px){.cover{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.curtain{display:none}.glyph{font-size:min(56vh,90vw)}.half.r .cap{right:auto;left:max(20px,4vw);text-align:left}}
+</style>
+<header class="top"><div class="in"><a class="brand" href="#top" aria-label="bw, back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#mk"/></svg>bw</a><button class="flipb" type="button" id="flip" aria-pressed="false">Flip</button></div></header>
+
+<main id="top">
+<section class="cover" aria-label="bw">
+  <div class="half l"><span class="glyph" aria-hidden="true">b</span><p class="cap">nothing in between.</p></div>
+  <div class="half r"><span class="glyph" aria-hidden="true">w</span><p class="cap">A brand in two colors. This is its design book, alive. Scroll to read it, or press Flip.</p></div>
+  <div class="curtain" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="o" d="M24 3h9a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12h-18a12 12 0 0 1-12-12v-18a12 12 0 0 1 12-12z" pathLength="1" fill="none" stroke="currentColor" stroke-width="4"/><path class="f" d="M24 3h9a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12h-9z" fill="currentColor"/></svg></div>
+</section>
+
+<style>
+.belief{border-top:1.5px solid var(--k);padding:clamp(28px,4vw,48px) 0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px;align-items:end}
+.belief:last-child{border-bottom:1.5px solid var(--k)}
+.belief b{font:400 clamp(40px,6vw,88px)/.95 var(--serif);letter-spacing:-.02em}
+.belief p{font-size:17px;max-width:38ch}
+@media (max-width:820px){.belief{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="manifesto"><div class="in">
+  <div class="chh"><div><span class="no">01</span><h2 class="rise">Manifesto</h2></div><p>bw keeps one rule and gives up nothing else. Two colors; every shape, type and motion still on the table.</p></div>
+  <div class="belief"><b>Color is the only rule.</b><p>Pure black, pure white. Soft corners, expressive type and rich motion are all allowed.</p></div>
+  <div class="belief"><b>Tone is <i>texture</i>.</b><p>When something needs to be lighter or darker, it gets dots, lines or hatching. Never grey.</p></div>
+  <div class="belief"><b>Motion is the third color.</b><p>Other brands guide the eye with color. bw guides it with springs, morphs and reveals.</p></div>
+  <div class="belief"><b>Contrast is kindness.</b><p>21 to 1, everywhere, by default. The most readable brand on the web.</p></div>
+</div></section>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.mkstage{border-radius:32px;border:1.5px solid var(--k);min-height:440px;display:grid;place-items:center;position:relative;overflow:hidden;transition:background .5s var(--morph),color .5s var(--morph);cursor:pointer}
+.mkstage.on{background:var(--k);color:var(--w)}
+.mkstage svg{width:min(240px,46%);height:auto}
+.mkstage .hint{position:absolute;left:24px;bottom:20px;font-size:14px}
+.mkstage .o2{stroke-dasharray:1 2}.mkstage.play .o2{animation:dr .8s var(--morph) both}.mkstage.play .f2{transform-box:fill-box;transform-origin:100% 50%;animation:grow .5s var(--spring) .6s both}
+.locks{display:grid;gap:16px;grid-template-rows:1fr 1fr 1fr}
+.lock{border-radius:24px;border:1.5px solid var(--k);display:flex;align-items:center;justify-content:center;gap:.28em;font:400 clamp(44px,5vw,64px)/1 var(--serif);padding:20px}
+.lock svg{width:.62em;height:.62em}
+.lock.split{padding:0;overflow:hidden;gap:0}.lock.split span{flex:1;display:grid;place-items:center;height:100%}.lock.split span+span{background:var(--k);color:var(--w);font-style:italic}
+@media (max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.mkstage{min-height:320px}}
+</style>
+<section class="ch" id="logo"><div class="in">
+  <div class="chh"><div><span class="no">02</span><h2 class="rise">The split</h2></div><p>A soft square cut in half: one side open, one side solid. Click it to invert. It comes back as itself.</p></div>
+  <div class="stage">
+    <button class="mkstage play" type="button" id="mkstage" aria-pressed="false" aria-label="Invert the mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="o2" d="M24 3h9a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12h-18a12 12 0 0 1-12-12v-18a12 12 0 0 1 12-12z" pathLength="1" fill="none" stroke="currentColor" stroke-width="4"/><path class="f2" d="M24 3h9a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12h-9z" fill="currentColor"/></svg><span class="hint">Click to invert</span></button>
+    <div class="locks"><div class="lock"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#mk"/></svg>bw</div><div class="lock inv"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#mk"/></svg>bw</div><div class="lock split" aria-label="Split wordmark"><span>b</span><span>w</span></div></div>
+  </div>
+</div></section>
+
+<style>
+.bal{position:relative;height:clamp(360px,52vw,560px);border-radius:32px;overflow:hidden;border:1.5px solid var(--k);display:flex;--p:62}
+.bal .wh,.bal .bl{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,3vw,36px);gap:6px;overflow:hidden;white-space:nowrap}
+.bal .wh{width:calc(var(--p)*1%);background:#FFFFFF;color:#000000}.bal .bl{flex:1;background:#000000;color:#FFFFFF;align-items:flex-end;text-align:right}
+.bal b{font:400 clamp(48px,7vw,104px)/.9 var(--serif)}
+.bal .pc{font:400 clamp(22px,2.4vw,30px)/1 var(--serif)}
+.cp{all:unset;cursor:pointer;font:500 14px var(--mono);border-bottom:1px solid currentColor;justify-self:start;align-self:flex-start}.bl .cp{align-self:flex-end}
+.bal input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.seam{position:absolute;top:0;bottom:0;left:calc(var(--p)*1%);width:0;pointer-events:none}
+.seam i{position:absolute;top:50%;left:0;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#FFFFFF;border:1.5px solid #000;display:grid;place-items:center;transition:transform .4s var(--spring)}
+.seam i::before{content:"";width:18px;height:18px;border-radius:6px;border:2px solid #000;background:linear-gradient(90deg,#FFFFFF 50%,#000 50%)}
+.bal:has(input:active) .seam i,.bal:has(input:focus-visible) .seam i{transform:scale(1.15)}
+.bal:has(input:focus-visible){outline:2px solid var(--k);outline-offset:4px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}.rules p{font-size:16px;margin-top:6px}
+@media (max-width:820px){.rules{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ch" id="color"><div class="in">
+  <div class="chh"><div><span class="no">03</span><h2 class="rise">Two values</h2></div><p>The whole palette. Drag the seam to find the balance for a layout; a page usually sits near 70 to 30. Click a value to copy it.</p></div>
+  <div class="bal" id="bal">
+    <div class="wh"><span class="pc" id="pw">62%</span><b>White</b><button class="cp" type="button" data-copy="#FFFFFF">#FFFFFF</button></div>
+    <div class="bl"><span class="pc" id="pb">38%</span><b>Black</b><button class="cp" type="button" data-copy="#000000">#000000</button></div>
+    <input type="range" min="8" max="92" value="62" id="balr" aria-label="Balance of white to black, in percent">
+    <span class="seam" aria-hidden="true"><i></i></span>
+  </div>
+  <div class="rules">
+    <div><h3>No grey at rest</h3><p>Secondary text gets smaller or italic. Never lighter.</p></div>
+    <div><h3>Fades are motion</h3><p>Opacity can move. Every resting state lands on 0 or 1.</p></div>
+    <div><h3>Depth without blur</h3><p>Solid offset shadows, outlines and inversion. Blur turns grey.</p></div>
+  </div>
+</div></section>
+
+<style>
+.tone{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.tpanel{border-radius:32px;border:1.5px solid var(--k);min-height:420px;position:relative;overflow:hidden}
+.tpanel .read{position:absolute;left:20px;bottom:20px;background:var(--w);color:var(--k);border:1.5px solid var(--k);border-radius:999px;padding:6px 16px;font:400 28px/1 var(--serif)}
+.tctl{border-radius:32px;border:1.5px solid var(--k);padding:28px;display:grid;gap:22px;align-content:start}
+.seg{display:flex;border:1.5px solid var(--k);border-radius:999px;padding:3px;gap:3px}
+.seg button{all:unset;cursor:pointer;flex:1;text-align:center;padding:9px 8px;border-radius:999px;font:600 14px var(--sans);transition:background .25s,color .25s}
+.seg button[aria-pressed=true]{background:var(--k);color:var(--w)}.seg button:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+input[type=range].r{appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range].r::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--k)}
+input[type=range].r::-moz-range-track{height:6px;border-radius:3px;background:var(--k)}
+input[type=range].r::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--w);border:2px solid var(--k);transition:transform .3s var(--spring)}
+input[type=range].r::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--w);border:2px solid var(--k)}
+input[type=range].r:active::-webkit-slider-thumb{transform:scale(1.25)}
+.lbl{font:600 14px var(--sans);display:flex;justify-content:space-between}
+.steps{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.steps button{all:unset;cursor:pointer;aspect-ratio:1;border-radius:10px;border:1.5px solid var(--k)}
+.steps button:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+@media (max-width:820px){.tone{grid-template-columns:minmax(0,1fr)}.tpanel{min-height:300px}}
+</style>
+<section class="ch inv" id="tone"><div class="in">
+  <div class="chh"><div><span class="no">04</span><h2 class="rise">Tone, <i>made of dots</i></h2></div><p>bw never uses grey. Darker and lighter areas are texture: from a distance you see a tone, up close it is still two values. Slide and see.</p></div>
+  <div class="tone">
+    <div class="tpanel" id="tpanel" role="img" aria-label="Pattern preview"><span class="read" id="tread">38%</span></div>
+    <div class="tctl">
+      <div><div class="lbl"><span>Pattern</span></div><div class="seg" id="pat" style="margin-top:10px"><button type="button" aria-pressed="true" data-p="dots">Dots</button><button type="button" aria-pressed="false" data-p="hatch">Hatch</button><button type="button" aria-pressed="false" data-p="lines">Lines</button></div></div>
+      <div><label class="lbl" for="cov"><span>Coverage</span><span id="covv">38%</span></label><input class="r" type="range" id="cov" min="0" max="100" value="38"></div>
+      <div><div class="lbl"><span>The nine steps</span></div><div class="steps" id="steps" style="margin-top:10px"></div></div>
+      <p style="font-size:15px">Use steps, not in-betweens. Never put text straight on a pattern: give it a solid patch, like the reading on the left.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.tester{border-radius:32px;border:1.5px solid var(--k);overflow:hidden}
+.tbar{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;padding:18px 24px;border-bottom:1.5px solid var(--k)}
+.tbar .seg{min-width:200px}.tbar label{font:600 14px var(--sans)}.tbar .sz{display:flex;align-items:center;gap:12px;flex:1;min-width:220px}
+.tout{padding:clamp(28px,5vw,64px) clamp(20px,4vw,48px);min-height:340px;display:grid;align-items:center}
+.tout [contenteditable]{font-family:var(--serif);font-size:min(calc(var(--s)*1px),15vw);line-height:.95;letter-spacing:-.02em;outline:none;overflow-wrap:break-word;transition:font-size .3s var(--glide)}
+.tout [contenteditable].sans{font-family:var(--sans);font-weight:600;letter-spacing:-.045em}
+.tout [contenteditable].ital{font-style:italic}
+.tout [contenteditable]:focus-visible{box-shadow:0 2px 0 var(--k)}
+.scale{display:grid;gap:0;margin-top:40px}
+.scale div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:baseline;border-top:1.5px solid var(--k);padding:16px 0}
+.scale div:last-child{border-bottom:1.5px solid var(--k)}.scale small{font:500 13px var(--mono)}
+@media (max-width:640px){.scale div{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="ch" id="type"><div class="in">
+  <div class="chh"><div><span class="no">05</span><h2 class="rise">Type with <i>character</i></h2></div><p>Instrument Serif brings the class. Geist keeps the interface clear. Type below, change the size, try the italic.</p></div>
+  <div class="tester">
+    <div class="tbar">
+      <div class="seg" id="fam"><button type="button" aria-pressed="true" data-f="serif">Serif</button><button type="button" aria-pressed="false" data-f="sans">Sans</button></div>
+      <div class="seg" id="sty" style="min-width:180px"><button type="button" aria-pressed="true" data-s="roman">Roman</button><button type="button" aria-pressed="false" data-s="ital">Italic</button></div>
+      <div class="sz"><label for="tsz">Size</label><input class="r" type="range" id="tsz" min="32" max="200" value="112"><span id="tszv" style="font:500 14px var(--mono);white-space:nowrap">112 px</span></div>
+    </div>
+    <div class="tout" style="--s:112"><p contenteditable="true" spellcheck="false" id="tt" aria-label="Type tester, editable">Two colors, every possibility.</p></div>
+  </div>
+  <div class="scale">
+    <div><small>Display, serif</small><span style="font:400 clamp(44px,6vw,80px)/1 var(--serif);letter-spacing:-.02em">nothing in between</span></div>
+    <div><small>Heading, serif</small><span style="font:400 44px/1 var(--serif)">A brand in two colors</span></div>
+    <div><small>Title, Geist 600</small><span style="font:600 22px/1.2 var(--sans)">The quick turn from black to white</span></div>
+    <div><small>Body, Geist 400</small><span style="font-size:17px">Geist sets the reading and the interface, so the serif can be the star.</span></div>
+  </div>
+</div></section>
+
+<section class="ch inv" id="motion"><div class="in">
+  <div class="chh"><div><span class="no">06</span><h2 class="rise">Motion is the <i>third color</i></h2></div><p>Springs, morphs and reveals do the work color does elsewhere. Click any tile to play it again.</p></div>
+  <style>
+.demo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.demo figure{margin:0;border:1.5px solid var(--k);border-radius:24px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.demo .st{aspect-ratio:4/3;display:grid;place-items:center;border-bottom:1.5px solid var(--k);cursor:pointer;background:var(--w);color:var(--k)}
+.demo .st svg{width:100%;height:100%}
+.demo figcaption{padding:16px 18px;display:grid;gap:4px;font-size:15px}.demo figcaption b{font:400 26px/1.1 var(--serif)}
+@media (max-width:900px){.demo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.demo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.a1o{stroke-dasharray:1 2;animation:dr .7s cubic-bezier(.65,0,.35,1) both}
+.a1f{transform-box:fill-box;transform-origin:100% 50%;animation:grow .52s cubic-bezier(.34,1.56,.64,1) .6s both}
+.a1l{display:inline;animation:rise .52s cubic-bezier(.34,1.56,.64,1) .82s both}
+@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.a2c{transform-box:fill-box;transform-origin:center;animation:sc .8s cubic-bezier(.65,0,.35,1) .2s both}.a2n{animation:shw .8s linear .2s both}.a2m{animation:hd .8s linear .2s both}
+@keyframes sc{from{transform:scale(0)}to{transform:scale(1)}}@keyframes shw{0%,49%{opacity:0}50%,100%{opacity:1}}@keyframes hd{0%,49%{opacity:1}50%,100%{opacity:0}}
+.a3{animation:gl 1.2s cubic-bezier(.65,0,.35,1) infinite alternate}@keyframes gl{from{transform:translateX(22px)}to{transform:none}}
+.a4{transform-box:fill-box;animation:wv 1s cubic-bezier(.45,0,.55,1) infinite}@keyframes wv{0%,100%{transform:translateY(8px)}50%{transform:translateY(-8px)}}
+.a7{width:30%;aspect-ratio:1;background:var(--k);animation:mo 1.8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes mo{0%,100%{border-radius:22%;transform:rotate(0)}50%{border-radius:50%;transform:rotate(180deg) scale(.82)}}
+.a8{transform-origin:80px 60px;animation:orb 1.6s linear infinite}@keyframes orb{to{transform:rotate(360deg)}}
+.a5{animation:pg 1.6s cubic-bezier(.65,0,.35,1) both}.a5b{animation:shw2 .3s ease-out 1.6s both}
+@keyframes pg{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@keyframes shw2{from{opacity:0}to{opacity:1}}
+.a6r{stroke-dasharray:1 2;animation:dr .42s cubic-bezier(.65,0,.35,1) both}.a6s{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.34,1.56,.64,1) .38s both}.a6k{stroke-dasharray:1 2;animation:dr .28s cubic-bezier(.65,0,.35,1) .62s both}
+@keyframes pop{from{transform:scale(0)}to{transform:none}}
+.a9{font:400 clamp(30px,4vw,46px)/1 "Instrument Serif",Georgia,serif;display:flex}.a9 span{display:inline-block;animation:rise .52s cubic-bezier(.34,1.56,.64,1) both}
+@media (prefers-reduced-motion:reduce){.a2m{opacity:0}.a2n{opacity:1}}
+</style>
+  <div class="demo" id="demos"><figure><div class="st" tabindex="0" role="button" aria-label="Play again"><svg viewBox="0 0 160 120" role="img" aria-label="Logo build"><defs><clipPath id="c1"><rect x="30" y="40" width="40" height="40" rx="11"/></clipPath></defs><path class="a1o" d="M50 40h8a12 12 0 0 1 12 12v16a12 12 0 0 1-12 12h-16a12 12 0 0 1-12-12v-16a12 12 0 0 1 12-12z" fill="none" stroke="currentColor" stroke-width="4" pathLength="1"/><g clip-path="url(#c1)"><rect class="a1f" x="50" y="38" width="22" height="44" fill="currentColor"/></g><text x="80" y="76" font-family="Instrument Serif,Georgia,serif" font-size="50" fill="currentColor"><tspan class="a1l">b</tspan><tspan class="a1l" style="animation-delay:.94s">w</tspan></text></svg></div><figcaption><b>Logo build</b><span>The soft square draws, the right half springs solid, then b and w rise one after the other. 1.3s, once. Splash and launch.</span></figcaption></figure><figure><div class="st" tabindex="0" role="button" aria-label="Play again"><svg viewBox="0 0 160 120" role="img" aria-label="The flip"><rect width="160" height="120" fill="var(--w)"/><circle class="a2c" cx="80" cy="60" r="110" fill="var(--k)"/><g class="a2m" style="color:var(--k)"><use href="#mk" x="60" y="40" width="40" height="40"/></g><g class="a2n" style="color:var(--w)"><use href="#mk" x="60" y="40" width="40" height="40"/></g></svg></div><figcaption><b>The flip</b><span>A circle grows from the centre and inverts everything; the mark ends as itself. 800ms on the morph curve. The theme switch.</span></figcaption></figure><figure><div class="st" tabindex="0" role="button" aria-label="Play again"><svg viewBox="0 0 160 120" role="img" aria-label="Loading: the half glides"><defs><clipPath id="c3"><rect x="60" y="40" width="40" height="40" rx="11"/></clipPath></defs><rect x="60" y="40" width="40" height="40" rx="11" fill="none" stroke="currentColor" stroke-width="4"/><g clip-path="url(#c3)"><rect class="a3" x="58" y="38" width="22" height="44" fill="currentColor"/></g></svg></div><figcaption><b>Loading: glide</b><span>The solid half glides from side to side and eases at each end. 1.2s a cycle. Page and data loading.</span></figcaption></figure><figure><div class="st" tabindex="0" role="button" aria-label="Play again"><svg viewBox="0 0 160 120" role="img" aria-label="Working: three dots"><circle class="a4" style="animation-delay:0.00s" cx="56" cy="60" r="8" fill="currentColor"/><circle class="a4" style="animation-delay:0.12s" cx="80" cy="60" r="8" fill="currentColor"/><circle class="a4" style="animation-delay:0.24s" cx="104" cy="60" r="8" fill="currentColor"/></svg></div><figcaption><b>Working</b><span>Three dots rise and fall in a wave, 1s. Inside buttons and beside "Saving".</span></figcaption></figure><figure><div class="st" tabindex="0" role="button" aria-label="Play again"><div class="a7" aria-label="Morph loader" role="img"></div></div><figcaption><b>Morph</b><span>A square softens into a circle and back while it turns. 1.8s. The signature loader for long waits.</span></figcaption></figure><figure><div class="st" tabindex="0" role="button" aria-label="Play again"><svg viewBox="0 0 160 120" role="img" aria-label="Orbit"><use href="#mk" x="64" y="44" width="32" height="32" style="color:var(--k)"/><g class="a8"><circle cx="80" cy="30" r="5" fill="currentColor"/></g><circle cx="80" cy="60" r="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 5"/></svg></div><figcaption><b>Orbit</b><span>A dot circles the mark on a dotted path. 1.6s a lap. Syncing and background work.</span></figcaption></figure><figure><div class="st" tabindex="0" role="button" aria-label="Play again"><svg viewBox="0 0 160 120" role="img" aria-label="Progress"><defs><pattern id="hp" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--w)"/><rect width="2" height="6" fill="var(--k)"/></pattern><clipPath id="c5"><rect x="22" y="53" width="116" height="14" rx="7"/></clipPath></defs><rect x="20" y="51" width="120" height="18" rx="9" fill="var(--w)" stroke="currentColor" stroke-width="2"/><g clip-path="url(#c5)"><rect class="a5" x="22" y="53" width="116" height="14" fill="url(#hp)"/><rect class="a5b" x="22" y="53" width="116" height="14" fill="currentColor"/></g></svg></div><figcaption><b>Progress</b><span>A rounded track fills with hatch while working, then floods solid when done. The texture says "in progress" without grey.</span></figcaption></figure><figure><div class="st" tabindex="0" role="button" aria-label="Play again"><svg viewBox="0 0 160 120" role="img" aria-label="Done"><circle class="a6r" cx="80" cy="60" r="22" fill="none" stroke="currentColor" stroke-width="4" pathLength="1" transform="rotate(-90 80 60)"/><circle class="a6s" cx="80" cy="60" r="22" fill="var(--k)"/><path class="a6k" d="M70 61 L77 68 L91 53" fill="none" stroke="var(--w)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></div><figcaption><b>Done</b><span>The ring draws, fills with a spring, and a white check draws inside. 900ms. Success, saved, sent.</span></figcaption></figure><figure><div class="st" tabindex="0" role="button" aria-label="Play again"><div class="a9" role="img" aria-label="Headline rising"><span>t</span><span>w</span><span>o</span><span>&nbsp;</span><span class="it">v</span><span class="it">a</span><span class="it">l</span><span class="it">u</span><span class="it">e</span><span class="it">s</span></div></div><figcaption><b>Letter rise</b><span>Headlines rise letter by letter on a spring, 60ms apart. Every chapter title on the page.</span></figcaption></figure></div>
+</div></section>
+
+<style>
+.isearch{display:flex;align-items:center;gap:12px;border:1.5px solid var(--k);border-radius:999px;padding:6px 8px 6px 20px;max-width:520px;margin-bottom:24px}
+.isearch input{all:unset;flex:1;font:17px var(--sans);min-height:40px}
+.isearch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
+.igrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.ib{all:unset;cursor:pointer;aspect-ratio:1;border-radius:20px;border:1.5px solid var(--k);display:grid;place-items:center;align-content:center;gap:10px;font:500 13px var(--sans);transition:background .25s ease-in-out,color .25s ease-in-out,transform .5s var(--spring)}
+.ib svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ib:hover{background:var(--k);color:var(--w)}.ib:active{transform:scale(.94)}.ib:focus-visible{outline:2px solid var(--k);outline-offset:3px}
+.empty{font:400 32px/1.1 var(--serif);padding:24px 0}
+@media (max-width:900px){.igrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section class="ch" id="icons"><div class="in">
+  <div class="chh"><div><span class="no">07</span><h2 class="rise">Icons</h2></div><p>Round caps, soft corners, one stroke weight. Search the set, click an icon to copy its SVG.</p></div>
+  <label class="isearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="iq" type="search" placeholder="Search icons" aria-label="Search icons"></label>
+  <div class="igrid" id="igrid"></div>
+  <p class="empty" id="iempty" hidden></p>
+</div></section>
+
+<style>
+.ui{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.ui>div{border:1.5px solid var(--k);border-radius:24px;padding:24px;display:grid;gap:14px;align-content:start}
+.ui .s5{grid-column:span 5}.ui .s7{grid-column:span 7}.ui .s4{grid-column:span 4}.ui .s8{grid-column:span 8}
+.ui h3{margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fld{display:grid;gap:6px}.fld label{font:600 14px var(--sans)}
+.inp{font:16px var(--sans);padding:12px 14px;border:1.5px solid var(--k);border-radius:14px;background:var(--w);color:var(--k);width:100%;min-height:48px}
+.inp:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--k)}
+.inp[aria-invalid=true]{border-width:2px;padding-left:32px;background:repeating-linear-gradient(45deg,var(--k) 0 1.5px,var(--w) 1.5px 6px) left top/18px 100% no-repeat,var(--w)}
+.err{font:600 14px var(--sans)}
+.dis{font:600 15px var(--sans);min-height:48px;padding:12px 22px;border-radius:999px;border:1.5px dashed var(--k);background:transparent;color:var(--k);text-decoration:line-through;cursor:not-allowed}
+.tg{all:unset;cursor:pointer;width:54px;height:30px;border:1.5px solid var(--k);border-radius:999px;position:relative;flex:none;transition:background .25s}
+.tg::after{content:"";position:absolute;top:3.5px;left:4px;width:20px;height:20px;border-radius:50%;background:var(--k);transition:transform .5s var(--spring),background .25s}
+.tg[aria-checked=true]{background:var(--k)}.tg[aria-checked=true]::after{background:var(--w);transform:translateX(23px)}
+.tg:focus-visible{outline:2px solid var(--k);outline-offset:3px}
+.card{border:1.5px solid var(--k);border-radius:20px;overflow:hidden;transition:transform .5s var(--spring),box-shadow .5s var(--spring),background .25s,color .25s}
+.card .pic{height:150px;border-bottom:1.5px solid var(--k);background:radial-gradient(circle at center,var(--k) 0 2px,var(--w) 2.3px) 0 0/10px 10px}
+.card>div:last-child{padding:16px 18px}
+.card:hover{transform:translate(-5px,-5px);box-shadow:6px 6px 0 var(--k)}
+.toast{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--k);color:var(--w);border-radius:16px;padding:14px 18px;font-size:15px}
+.toast button{all:unset;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){.ui .s5,.ui .s7,.ui .s4,.ui .s8{grid-column:span 12}}
+</style>
+<section class="ch" id="interface"><div class="in">
+  <div class="chh"><div><span class="no">08</span><h2 class="rise">Interface</h2></div><p>Every state without a grey. Hover and selection invert, toggles spring, cards lift onto a solid shadow. All of it works.</p></div>
+  <div class="ui">
+    <div class="s5"><h3>Buttons</h3><div class="row"><button class="btn mag" type="button">Get started</button><button class="btn o mag" type="button">Learn more</button></div><div class="row"><button class="dis" type="button" disabled>Unavailable</button></div></div>
+    <div class="s7"><h3>Fields</h3><div class="fld"><label for="f1">Email</label><input class="inp" id="f1" value="ada@studio.test"></div><div class="fld"><label for="f2">Website</label><input class="inp" id="f2" value="not a url" aria-invalid="true" aria-describedby="f2e"><span class="err" id="f2e">Enter a full address, like https://bw.design</span></div></div>
+    <div class="s4"><h3>Settings</h3><div class="row"><button class="tg" type="button" role="switch" aria-checked="true" aria-labelledby="t1"></button><span id="t1">Sound</span></div><div class="row"><button class="tg" type="button" role="switch" aria-checked="false" aria-labelledby="t2"></button><span id="t2">Haptics</span></div><div class="seg" id="tabs" role="tablist"><button type="button" role="tab" aria-pressed="true" aria-selected="true">Day</button><button type="button" role="tab" aria-pressed="false" aria-selected="false">Week</button><button type="button" role="tab" aria-pressed="false" aria-selected="false">Month</button></div></div>
+    <div class="s8"><h3>Card and toast</h3><div class="row" style="align-items:stretch"><div class="card" style="flex:1;min-width:220px"><div class="pic" aria-hidden="true"></div><div><b>Tone, made of dots</b><p style="font-size:15px;margin-top:4px">Hover the card.</p></div></div><div style="flex:1;min-width:220px;display:grid;gap:12px;align-content:end"><div class="toast" role="status" id="toast"><span id="tmsg">Copied #000000</span><button type="button" id="undo">Undo</button></div><button class="btn o" type="button" id="showt">Show a toast</button></div></div></div>
+  </div>
+</div></section>
+
+<style>
+.end{padding:clamp(96px,14vw,200px) 0 120px}
+.end h2{font-size:clamp(64px,12vw,184px)}
+.end .row{margin-top:40px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(64px,10vw,140px);padding-top:24px;border-top:1.5px solid var(--k);font-size:15px}
+</style>
+<section class="end inv" id="end"><div class="in">
+  <h2 class="rise">That's the book, <i>alive</i>.</h2>
+  <p style="font-size:19px;max-width:48ch;margin-top:24px">Two colors, every possibility. Take the tokens and build something of your own.</p>
+  <div class="row"><button class="btn mag" type="button" id="cptok">Copy the tokens</button><a class="btn o mag" href="#top" style="text-decoration:none;display:inline-flex;align-items:center">Back to the top</a></div>
+  <div class="foot"><span style="font:400 28px/1 var(--serif);display:flex;align-items:center;gap:10px"><svg viewBox="0 0 48 48" style="width:22px;height:22px" aria-hidden="true"><use href="#mk"/></svg>bw</span><span>nothing in between.</span><span>December 2026</span></div>
+</div></section>
+</main>
+
+<style>
+.pill{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:30;display:flex;gap:2px;padding:5px;border-radius:999px;background:var(--w);color:var(--k);border:1.5px solid var(--k);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;transition:transform .6s var(--spring)}
+.pill.show{transform:translate(-50%,0)}
+.pill a{flex:none;text-decoration:none;font:500 14px var(--sans);padding:8px 14px;border-radius:999px;transition:background .25s,color .25s}
+.pill a:hover{box-shadow:inset 0 0 0 1.5px var(--k)}.pill a.on{background:var(--k);color:var(--w)}
+.cur{position:fixed;left:0;top:0;width:16px;height:16px;border-radius:5px;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:60;transform:translate(-50%,-50%);transition:width .35s var(--spring),height .35s var(--spring),border-radius .35s;display:none}
+.cur.big{width:44px;height:44px;border-radius:14px}
+@media (pointer:fine){.cur{display:block}}
+.rise .ch-w{display:inline-block;white-space:nowrap}.rise .ch-l{display:inline-block;opacity:0;transform:translateY(.35em)}
+.rise.go .ch-l{animation:lr .7s var(--spring) both}
+@keyframes lr{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cur{display:none}.rise .ch-l{opacity:1;transform:none}}
+.ltoast{position:fixed;left:50%;top:84px;transform:translate(-50%,-30px);opacity:0;z-index:50;background:var(--k);color:var(--w);border-radius:999px;padding:10px 20px;font:500 15px var(--sans);transition:transform .5s var(--spring),opacity .2s;pointer-events:none}
+.ltoast.on{transform:translate(-50%,0);opacity:1}
+</style>
+<nav class="pill" id="pill" aria-label="Chapters"><a href="#manifesto">Manifesto</a><a href="#logo">Logo</a><a href="#color">Color</a><a href="#tone">Tone</a><a href="#type">Type</a><a href="#motion">Motion</a><a href="#icons">Icons</a><a href="#interface">Interface</a></nav>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<div class="ltoast" id="lt" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lt=$('#lt');let ltT;
+const say=m=>{lt.textContent=m;lt.classList.add('on');clearTimeout(ltT);ltT=setTimeout(()=>lt.classList.remove('on'),1600)};
+const copy=(t,ok)=>{try{navigator.clipboard.writeText(t).then(()=>say(ok),()=>say('Copy blocked. Select and copy by hand.'))}catch(e){say('Copy blocked. Select and copy by hand.')}};
+
+/* flip */
+const fb=$('#flip');
+fb.addEventListener('click',e=>{const on=!document.documentElement.classList.contains('flip');const go=()=>{document.documentElement.classList.toggle('flip',on);fb.setAttribute('aria-pressed',on)};
+  if(!document.startViewTransition||RM){go();return}
+  const x=e.clientX||innerWidth-60,y=e.clientY||36,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  const t=document.startViewTransition(go);
+  t.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:800,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+});
+
+/* letter rise on chapter titles */
+const split=el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(' '));return}const wd=document.createElement('span');wd.className='ch-w';[...w].forEach(ch=>{const sp=document.createElement('span');sp.className='ch-l';sp.textContent=ch;wd.appendChild(sp)});f.appendChild(wd)});c.replaceWith(f)}else walk(c)})};walk(el);el.querySelectorAll('.ch-l').forEach((x,i)=>x.style.animationDelay=(i*.04)+'s')};
+$$('.rise').forEach(split);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.4});
+$$('.rise').forEach(el=>io.observe(el));
+
+/* chapter pill */
+const pill=$('#pill'),links=$$('#pill a');
+const secs=links.map(a=>$(a.getAttribute('href')));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>so.observe(s));
+const onScroll=()=>pill.classList.toggle('show',scrollY>innerHeight*.6);addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* cursor */
+const cur=$('#cur');let cx=-100,cy=-100,tx=-100,ty=-100;
+if(matchMedia('(pointer:fine)').matches&&!RM){addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.toggle('big',!!e.target.closest('button,a,input,[contenteditable],.ib'))});const loop=()=>{cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cur.style.transform=`translate(${cx-cur.offsetWidth/2}px,${cy-cur.offsetHeight/2}px)`;requestAnimationFrame(loop)};cur.style.left=0;cur.style.top=0;loop()}
+
+/* magnetic */
+if(!RM)$$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})});
+
+/* logo stage */
+const ms=$('#mkstage');ms.addEventListener('click',()=>{const on=!ms.classList.contains('on');ms.classList.toggle('on',on);ms.setAttribute('aria-pressed',on);ms.querySelector('.hint').textContent=on?'Inverted. Same mark.':'Click to invert'});
+
+/* balance */
+const bal=$('#bal'),br=$('#balr');
+const setB=()=>{const v=+br.value;bal.style.setProperty('--p',v);$('#pw').textContent=v+'%';$('#pb').textContent=(100-v)+'%'};br.addEventListener('input',setB);setB();
+$$('.cp').forEach(b=>{b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',()=>copy(b.dataset.copy,'Copied '+b.dataset.copy))});
+
+/* tone */
+const tp=$('#tpanel'),cov=$('#cov');let pat='dots';
+const bg=(p,kind)=>{const K='var(--k)',W='var(--w)';p=Math.max(0,Math.min(100,p));
+  if(p===0)return W;if(p===100)return K;
+  if(kind==='dots'){const g=12;if(p<=50){const r=Math.sqrt(p/100*g*g/Math.PI);return `radial-gradient(circle at center,${K} 0 ${r.toFixed(2)}px,${W} ${(r+.4).toFixed(2)}px) 0 0/${g}px ${g}px`}const r=Math.sqrt((100-p)/100*g*g/Math.PI);return `radial-gradient(circle at center,${W} 0 ${r.toFixed(2)}px,${K} ${(r+.4).toFixed(2)}px) 0 0/${g}px ${g}px`}
+  const per=9,w=(p/100*per).toFixed(2),ang=kind==='hatch'?45:0;return `repeating-linear-gradient(${ang}deg,${K} 0 ${w}px,${W} ${w}px ${per}px)`};
+const setT=()=>{const v=+cov.value;tp.style.background=bg(v,pat);$('#tread').textContent=v+'%';$('#covv').textContent=v+'%'};
+cov.addEventListener('input',setT);
+$('#pat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pat=b.dataset.p;$$('#pat button').forEach(x=>x.setAttribute('aria-pressed',x===b));setT();drawSteps()});
+const drawSteps=()=>{$('#steps').innerHTML=[0,12.5,25,37.5,50,62.5,75,87.5,100].map(v=>`<button type="button" data-v="${Math.round(v)}" aria-label="${v}%" style="background:${bg(v,pat).replace(/12px 12px/g,'8px 8px')}"></button>`).join('')};
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cov.value=b.dataset.v;setT()});
+drawSteps();setT();
+
+/* type tester */
+const tt=$('#tt'),tsz=$('#tsz'),tout=$('.tout');
+const setS=()=>{tout.style.setProperty('--s',tsz.value);$('#tszv').textContent=tsz.value+' px'};tsz.addEventListener('input',setS);
+const segs=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$(id+' button').forEach(x=>{x.setAttribute('aria-pressed',x===b);if(x.getAttribute('role')==='tab')x.setAttribute('aria-selected',x===b)});fn&&fn(b)});
+segs('#fam',b=>tt.classList.toggle('sans',b.dataset.f==='sans'));
+segs('#sty',b=>tt.classList.toggle('ital',b.dataset.s==='ital'));
+segs('#tabs');
+
+/* icons */
+const I=[['search','<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'],['menu','<path d="M3 6h18M3 12h18M3 18h18"/>'],['close','<path d="M5 5l14 14M19 5L5 19"/>'],['plus','<path d="M12 4v16M4 12h16"/>'],['arrow','<path d="M4 12h15M13 6l6 6-6 6"/>'],['check','<path d="M4 12.5l5 5L20 6.5"/>'],['copy','<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/>'],['flip','<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 3h4a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5h-4z" fill="currentColor"/>'],['play','<path d="M7 4.5v15l12.5-7.5z"/>'],['pause','<path d="M8 4v16M16 4v16"/>'],['replay','<path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/>'],['grid','<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>'],['type','<path d="M5 6V4h14v2M12 4v16M8 20h8"/>'],['motion','<path d="M3 12h4l3-7 4 14 3-7h4"/>'],['shapes','<rect x="3" y="3" width="7" height="7" rx="2"/><circle cx="17.5" cy="6.5" r="3.5"/><path d="M6.5 14l3.5 7H3z"/><rect x="14" y="14" width="7" height="7" rx="2"/>'],['download','<path d="M12 3v12M6 10l6 6 6-6M4 21h16"/>'],['heart','<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'],['star','<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1-4.5-4.2 6.1-.8z"/>'],['bell','<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>'],['user','<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'],['settings','<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'],['share','<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>'],['lock','<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'],['eye','<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>']];
+const svgOf=p=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ig=$('#igrid'),iq=$('#iq'),ie=$('#iempty');
+const drawI=()=>{const q=iq.value.trim().toLowerCase();const list=I.filter(([n])=>n.includes(q));ig.innerHTML=list.map(([n,p])=>`<button class="ib" type="button" data-n="${n}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${n}</button>`).join('');ie.hidden=list.length>0;if(!list.length)ie.textContent=`No icon called "${q}". Yet.`};
+iq.addEventListener('input',drawI);drawI();
+ig.addEventListener('click',e=>{const b=e.target.closest('.ib');if(!b)return;const it=I.find(([n])=>n===b.dataset.n);copy(svgOf(it[1]),'Copied '+it[0]+'.svg')});
+
+/* interface */
+$$('.tg').forEach(t=>t.addEventListener('click',()=>t.setAttribute('aria-checked',t.getAttribute('aria-checked')!=='true')));
+const toast=$('#toast');
+$('#showt').addEventListener('click',()=>{toast.animate([{transform:'translateY(16px)',opacity:0},{transform:'none',opacity:1}],{duration:500,easing:'cubic-bezier(.34,1.56,.64,1)'});$('#tmsg').textContent='Saved your settings'});
+$('#undo').addEventListener('click',()=>{$('#tmsg').textContent='Undone'});
+
+/* demos replay */
+$$('#demos .st').forEach(st=>{const play=()=>{const s=st.firstElementChild;s.replaceWith(s.cloneNode(true));st.querySelectorAll('.a9 span').forEach((x,i)=>x.style.animationDelay=(.1+i*.06)+'s')};st.addEventListener('click',play);st.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}})});
+$$('.a9 span').forEach((x,i)=>x.style.animationDelay=(.1+i*.06)+'s');
+
+/* tokens */
+$('#cptok').addEventListener('click',()=>copy(`:root {\n  --w: #FFFFFF;\n  --k: #000000;\n  --font-display: "Instrument Serif", Georgia, serif;\n  --font-sans: "Geist", system-ui, sans-serif;\n  --font-mono: "Geist Mono", ui-monospace, monospace;\n  --r-sm: 8px; --r-field: 14px; --r-card: 20px; --r-panel: 28px; --r-pill: 999px;\n  --quick: 160ms cubic-bezier(.2,.8,.2,1);\n  --invert: 250ms ease-in-out;\n  --spring: 520ms cubic-bezier(.34,1.56,.64,1);\n  --glide: 600ms cubic-bezier(.22,1,.36,1);\n  --morph: 800ms cubic-bezier(.65,0,.35,1);\n}\n.flip { --w: #000000; --k: #FFFFFF; }`,'Copied the tokens'));
+}
+</script>
+</body>
+</html>
